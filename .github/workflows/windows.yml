@@ -32,7 +32,8 @@ jobs:
 
   preview:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/token-detection' && github.event.head_commit.message == 'chore: publish verified v0.1.0 preview'
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/feature/token-detection' && github.event.head_commit.message == 'chore: publish verified v0.1.0 preview'
     runs-on: ubuntu-latest
     permissions:
       contents: write
