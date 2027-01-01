@@ -18,6 +18,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet test tests/TokenDetection.Tests -c Release --logger "trx;LogFileName=windows.trx"
       - run: dotnet publish src/TokenDetection.App -c Release -r win-x64 --self-contained -o artifacts/win-x64
+      - run: ./build/Copy-ThirdPartyNotices.ps1
       - run: Compress-Archive artifacts/win-x64/* artifacts/TokenDetection-win-x64.zip
       - uses: actions/upload-artifact@v4
         with:
