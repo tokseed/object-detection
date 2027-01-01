@@ -1,0 +1,7 @@
+{
+  "Threshold": 0.88,
+  "Overlap": 0.30,
+  "Scales": [0.75, 0.9, 1.0, 1.15, 1.35, 1.6],
+  "MaxResults": 64,
+  "CaptureIntervalMs": 250
+}
