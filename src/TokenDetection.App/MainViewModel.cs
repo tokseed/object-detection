@@ -13,7 +13,7 @@ using TokenDetection.Core;
 
 namespace TokenDetection.App;
 
-public partial class MainViewModel(Window owner) : ObservableObject
+public partial class MainViewModel(System.Windows.Window owner) : ObservableObject
 {
     [ObservableProperty] private string? screenshot;
     [ObservableProperty] private bool liveCapture;

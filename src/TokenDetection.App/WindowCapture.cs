@@ -15,7 +15,7 @@ internal static class WindowCapture
 {
     private const DirectXPixelFormat Format = DirectXPixelFormat.B8G8R8A8UIntNormalized;
 
-    public static async Task RunAsync(Window owner, int intervalMs, Func<Mat, Task> analyze, CancellationToken token)
+    public static async Task RunAsync(System.Windows.Window owner, int intervalMs, Func<Mat, Task> analyze, CancellationToken token)
     {
         if (!GraphicsCaptureSession.IsSupported())
             throw new InvalidOperationException("Windows Graphics Capture недоступен.");
