@@ -1,0 +1,36 @@
+<Window x:Class="TokenDetection.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Token Detection" Width="1100" Height="720"
+ MinWidth="780" MinHeight="480" Background="#172124" Foreground="#F5F1E8">
+ <DockPanel Margin="24">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Text="Распознавание токенов" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,16"/>
+   <WrapPanel Margin="0,0,0,10">
+    <RadioButton Content="Снимок" Foreground="White" GroupName="Source" IsChecked="True" Margin="0,0,12,0"/>
+    <RadioButton Content="Захват" Foreground="White" GroupName="Source" IsChecked="{Binding LiveCapture}" Margin="0,0,16,0"/>
+    <Button Content="Выбрать снимок" Command="{Binding SelectScreenshotCommand}" Padding="12,4" Margin="0,0,8,0"/>
+    <Button Content="Запустить" Command="{Binding AnalyzeCommand}" Padding="12,4" Margin="0,0,8,0"/>
+    <Button Content="Остановить" Command="{Binding AnalyzeCancelCommand}" Padding="12,4"/>
+   </WrapPanel>
+   <TextBlock Text="{Binding Screenshot}" TextTrimming="CharacterEllipsis" Foreground="#BACDCA"/>
+   <TextBlock Text="{Binding Error}" Foreground="#FFC5A8" TextWrapping="Wrap" Margin="0,8,0,8"/>
+  </StackPanel>
+  <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+   <TextBlock Text="{Binding Status}" FontWeight="SemiBold"/>
+   <TextBlock Text="{Binding Diagnostics}" Foreground="#BACDCA"/>
+  </StackPanel>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="320"/></Grid.ColumnDefinitions>
+   <Border Background="#101719" Padding="8">
+    <Image Source="{Binding Preview}" Stretch="Uniform"/>
+   </Border>
+   <DataGrid Grid.Column="1" Margin="12,0,0,0" ItemsSource="{Binding Detections}" AutoGenerateColumns="False"
+      IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Токен" Binding="{Binding Name}" Width="*"/>
+     <DataGridTextColumn Header="Оценка" Binding="{Binding Confidence, StringFormat=F2}" Width="70"/>
+     <DataGridTextColumn Header="Область" Binding="{Binding Bounds}" Width="105"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Grid>
+ </DockPanel>
+</Window>
