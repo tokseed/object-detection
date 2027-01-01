@@ -29,3 +29,28 @@ jobs:
         with:
           name: test-results
           path: tests/TokenDetection.Tests/TestResults/*.trx
+
+  preview:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/token-detection' && github.event.head_commit.message == 'chore: publish verified v0.1.0 preview'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TokenDetection-win-x64
+      - name: Verify and publish the archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          unzip -tq TokenDetection-win-x64.zip
+          unzip -Z1 TokenDetection-win-x64.zip > files.txt
+          for file in TokenDetection.App.exe OpenCvSharpExtern.dll catalog/catalog.json licenses/NuGet-inventory.txt; do
+            grep -Fx "$file" files.txt
+          done
+          gh release create v0.1.0 TokenDetection-win-x64.zip \
+            --target "$GITHUB_SHA" --prerelease --title "v0.1.0 • Token Detection" \
+            --notes "Windows x64 preview with template matching, screenshot and Windows Graphics Capture sources, and WPF diagnostics. Automated Windows tests passed. Add authorized templates to the empty catalog before analysis. Interactive launch and capture and accuracy on real game frames remain unverified. Extract the complete archive to run the application."
