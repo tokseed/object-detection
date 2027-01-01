@@ -77,7 +77,7 @@ public sealed class DetectorTests : IDisposable
     private TokenDetector CreateDetector()
     {
         using var template = CreateTemplate();
-        File.WriteAllText(Path.Combine(directory, "catalog.json"), """[{"Name":"Fixture","Image":"fixture.png"}]""");
+        File.WriteAllText(Path.Combine(directory, "catalog.json"), """[{"Id":"fixture","Name":"Fixture","Image":"fixture.png","Category":"test","Source":"Generated in test","UsageTerms":"Test fixture"}]""");
         return new TokenDetector(new(directory), new DetectionOptions { Scales = [1, 1.5] });
     }
 

@@ -53,7 +53,7 @@ public partial class MainViewModel(System.Windows.Window owner) : ObservableObje
             if (warning is not null)
                 Log.Warning("Configuration fallback {Reason}", warning);
             using var detector = await Task.Run(() => new TokenDetector(
-                new TemplateCatalog(Path.Combine(directory, "catalog")), options), token);
+                new TemplateCatalog(Path.Combine(directory, "Assets", "Tokens")), options), token);
             Log.Information("Loaded {TemplateCount} scaled templates", detector.TemplateCount);
             Status = capture ? "Выберите окно в системном диалоге" : "Обработка снимка";
             if (capture)

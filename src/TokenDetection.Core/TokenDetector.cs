@@ -18,9 +18,12 @@ public sealed class TokenDetector : IDisposable
         this.options = options with { Scales = options.Scales.Distinct().ToArray() };
         try
         {
+            var fingerprints = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in catalog.Read())
             {
                 using var original = catalog.Load(entry);
+                if (!fingerprints.Add(TemplateCatalog.PixelFingerprint(original)))
+                    throw new InvalidDataException($"Повторяющееся изображение шаблона {entry.Image}.");
                 foreach (var scale in this.options.Scales)
                 {
                     var width = (int)Math.Round(original.Width * scale);

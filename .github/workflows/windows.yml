@@ -33,7 +33,7 @@ jobs:
   preview:
     needs: verify
     if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/feature/token-detection' && github.event.head_commit.message == 'chore: publish verified v0.1.0 preview'
+      github.event_name == 'push' && github.ref == 'refs/heads/feature/token-detection' && github.event.head_commit.message == 'chore: publish verified v0.1.1 preview'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -49,9 +49,9 @@ jobs:
           set -euo pipefail
           unzip -tq TokenDetection-win-x64.zip
           unzip -Z1 TokenDetection-win-x64.zip > files.txt
-          for file in TokenDetection.App.exe OpenCvSharpExtern.dll catalog/catalog.json licenses/NuGet-inventory.txt; do
+          for file in TokenDetection.App.exe OpenCvSharpExtern.dll Assets/Tokens/catalog.json licenses/NuGet-inventory.txt; do
             grep -Fx "$file" files.txt
           done
-          gh release create v0.1.0 TokenDetection-win-x64.zip \
-            --target "$GITHUB_SHA" --prerelease --title "v0.1.0 • Token Detection" \
-            --notes "Windows x64 preview with template matching, screenshot and Windows Graphics Capture sources, and WPF diagnostics. Automated Windows tests passed. Add authorized templates to the empty catalog before analysis. Interactive launch and capture and accuracy on real game frames remain unverified. Extract the complete archive to run the application."
+          gh release create v0.1.1 TokenDetection-win-x64.zip \
+            --target "$GITHUB_SHA" --prerelease --title "v0.1.1 • Token Detection" \
+            --notes "Windows x64 preview with an asset provenance manifest, duplicate-ID and duplicate-image checks, and an audit of Natro Macro assets. No redistributable field token template was verified. Add authorized templates under Assets/Tokens for recognition. Automated Windows tests passed. Interactive launch, capture, and accuracy on real game frames remain unverified."

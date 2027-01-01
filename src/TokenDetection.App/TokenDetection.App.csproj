@@ -12,6 +12,6 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     <Content Include="../../recognition.json" Link="recognition.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../../catalog/**" Link="catalog/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Assets/Tokens/catalog.json" Link="Assets/Tokens/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
