@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using System.Windows;
 using System.Windows.Interop;
 using OpenCvSharp;
 using Windows.Graphics.Capture;
@@ -21,7 +20,7 @@ internal static class WindowCapture
             throw new InvalidOperationException("Windows Graphics Capture недоступен.");
 
         var picker = new GraphicsCapturePicker();
-        InitializeWithWindow.Initialize(picker, new WindowInteropHelper(owner).Handle);
+        AttachPicker(picker, new WindowInteropHelper(owner).Handle);
         var item = await picker.PickSingleItemAsync();
         if (item is null)
             throw new OperationCanceledException("Источник не выбран.");
@@ -90,6 +89,23 @@ internal static class WindowCapture
         }
     }
 
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int InitializePicker(nint instance, nint window);
+
+    private static void AttachPicker(GraphicsCapturePicker picker, nint window)
+    {
+        var iid = new Guid("3e68d4bd-7135-4d10-8018-9fb6d9f33fa1");
+        var native = ((IWinRTObject)picker).NativeObject.ThisPtr;
+        Marshal.ThrowExceptionForHR(Marshal.QueryInterface(native, in iid, out var interop));
+        try
+        {
+            var method = Marshal.ReadIntPtr(Marshal.ReadIntPtr(interop), 3 * IntPtr.Size);
+            var initialize = Marshal.GetDelegateForFunctionPointer<InitializePicker>(method);
+            Marshal.ThrowExceptionForHR(initialize(interop, window));
+        }
+        finally { Marshal.Release(interop); }
+    }
+
     private static IDirect3DDevice CreateDevice()
     {
         Marshal.ThrowExceptionForHR(D3D11CreateDevice(0, 1, 0, 0x20, 0, 0, 7,
@@ -97,7 +113,7 @@ internal static class WindowCapture
         try
         {
             var iid = new Guid("54ec77fa-1377-44e6-8c32-88fd5f44c84c");
-            Marshal.ThrowExceptionForHR(Marshal.QueryInterface(device, ref iid, out var dxgi));
+            Marshal.ThrowExceptionForHR(Marshal.QueryInterface(device, in iid, out var dxgi));
             try
             {
                 Marshal.ThrowExceptionForHR(CreateDirect3D11DeviceFromDXGIDevice(dxgi, out var inspectable));
